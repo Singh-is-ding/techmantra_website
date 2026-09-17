@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>TechMantra - Official Tech Club | School of Engineering & Technology | SGRRU</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="TechMantra is the premier student technology & innovation club under the School of Engineering and Technology (SET), Shri Guru Ram Rai University (SGRRU), Dehradun.">
+  <meta name="keywords" content="TechMantra, SGRRU, Shri Guru Ram Rai University, School of Engineering and Technology, SET SGRRU, Tech Club, Coding Club Dehradun, BTech CSE, BCA, MCA, BSc IT, BSc CS">
+  <meta name="author" content="TechMantra Executive Team">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Interactive Cyber Canvas Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Ambient Dynamic Cursor Spotlight -->
+  <div id="cursor-glow"></div>
+
+  <!-- Navigation Bar -->
+  <header class="header-nav" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo-brand">
+        <div class="logo-img-box">
+          <img src="logo.jpg" alt="TechMantra Logo" class="logo-img">
+        </div>
+        <div class="logo-text-box">
+          <span class="logo-title">TECHMANTRA</span>
+          <span class="logo-subtitle">SET • SGRRU DEHRADUN</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About Us</a></li>
+        <li><a href="#events" class="nav-link">Events</a></li>
+        <li><a href="#faq" class="nav-link">FAQs</a></li>
+        <li><a href="https://forms.gle/WoXGHb1AdW6pxn796" class="nav-link" target="_blank" rel="noopener noreferrer">Join Club</a></li>
+        <li class="mobile-menu-cta">
+          <a href="https://forms.gle/WoXGHb1AdW6pxn796" class="btn btn-primary" style="width: 100%; padding: 0.75rem 1rem;" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-paper-plane"></i> Apply Now
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://forms.gle/WoXGHb1AdW6pxn796" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-paper-plane"></i> Apply Now
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-uni-badge">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>School of Engineering & Technology (SET) | Shri Guru Ram Rai University</span>
+        </div>
+        
+        <h1 class="hero-title">
+          Build. Learn. <span class="gradient-text">Lead.</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+          The official technical club of the School of Engineering & Technology, SGRRU. Join a community passionate about coding, innovation, hackathons, and technology.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="https://forms.gle/WoXGHb1AdW6pxn796" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-rocket"></i> Submit Application 2026
+          </a>
+          <a href="#events" class="btn btn-secondary btn-lg">
+            <i class="fa-regular fa-calendar-days"></i> View Events
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual-stage">
+        <div class="hero-3d-card tilt-card">
+          <div class="hero-3d-inner">
+            <img src="logo.jpg" alt="TechMantra Logo" class="hero-img">
+            <div class="hero-card-overlay">
+              <span class="hero-badge-pill"><i class="fa-solid fa-code"></i> SET SGRRU Tech Hub</span>
+              <span style="color: var(--neon-cyan); font-size: 0.88rem; font-weight: 800; font-family: var(--font-mono); text-shadow: 0 0 10px var(--neon-cyan);">● 2026 ACTIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge"><i class="fa-solid fa-circle-info"></i> About TechMantra</span>
+        <h2 class="section-title">Fostering Tech Leadership at <span class="gradient-text">SET SGRRU</span></h2>
+        <p class="section-desc">
+          Operating under the School of Engineering & Technology at Shri Guru Ram Rai University, TechMantra is a vibrant hub where curiosity meets engineering precision.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="tilt-card-wrapper">
+          <div class="glass-card-3d feature-card tilt-card">
+            <div class="feature-icon-box layer-z-20">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <h3 class="layer-z-10">Hands-on Skill Building</h3>
+            <p class="layer-z-10">We host codelabs, developer bootcamps, and practical workshops covering full-stack web development, Python, AI, and software engineering.</p>
+          </div>
+        </div>
+
+        <div class="tilt-card-wrapper">
+          <div class="glass-card-3d feature-card tilt-card">
+            <div class="feature-icon-box layer-z-20">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="layer-z-10">Hackathons & Competitions</h3>
+            <p class="layer-z-10">Compete in intra-university and national hackathons, code sprints, and cybersecurity challenges with mentorship from senior students.</p>
+          </div>
+        </div>
+
+        <div class="tilt-card-wrapper">
+          <div class="glass-card-3d feature-card tilt-card">
+            <div class="feature-icon-box layer-z-20">
+              <i class="fa-solid fa-users-viewfinder"></i>
+            </div>
+            <h3 class="layer-z-10">Peer Network & Guidance</h3>
+            <p class="layer-z-10">Connect with passionate tech enthusiasts, share learning resources, and prepare for campus placement interviews.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section id="events" style="background: rgba(4, 7, 16, 0.65);">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge"><i class="fa-regular fa-calendar-days"></i> Events & Highlights</span>
+        <h2 class="section-title">Club <span class="gradient-text">Events Showcase</span></h2>
+        <p class="section-desc">Explore our flagship initiatives, hackathons, and technical workshops conducted under the School of Engineering & Technology, SGRRU.</p>
+      </div>
+
+      <!-- SECTION 1: SPECIAL EVENTS UNDER TECHMANTRA (TOP 2 EVENTS) -->
+      <div style="margin-bottom: 4rem;">
+        <div class="events-category-divider">
+          <span class="special-badge-tag"><i class="fa-solid fa-star"></i> SPECIAL INITIATIVES (2)</span>
+          <h3>Special <span class="gradient-text">TechMantra Events</span></h3>
+        </div>
+
+        <div class="events-single-column-feed">
+          
+          <!-- Special Event 1: EDII Idea Pitching Session -->
+          <div class="tilt-card-wrapper">
+            <div class="event-fullwidth-card tilt-card" style="border-color: var(--border-laser-pink); box-shadow: 0 15px 45px -10px rgba(0,0,0,0.8), var(--glow-laser-pink);">
+              <div class="event-media-stage">
+                <div class="event-media-group">
+                  <img src="edii.jpg" alt="EDII Idea Pitching Session (Photo 1)" class="clickable-img">
+                  <img src="edii2.jpg" alt="EDII Idea Pitching Session (Photo 2)" class="clickable-img">
+                </div>
+                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photos</div>
+              </div>
+              <div class="event-details-stage">
+                <div class="event-badge-row">
+                  <span class="event-category-pill cat-special"><i class="fa-solid fa-star"></i> SPECIAL EVENT</span>
+                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> 30 Jan 2026</span>
+                </div>
+                <h4>EDII Idea Pitching Session</h4>
+                <p>
+                  TechMantra members participated in an exclusive idea pitching session organized with representatives from EDII. Students presented innovative startup ideas, received expert feedback, and explored entrepreneurship fundamentals.
+                </p>
+                <div class="event-venue-pill">
+                  <i class="fa-solid fa-building-columns"></i> SGRRU Patel Nagar Campus • EDII Entrepreneurship Session
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Special Event 2: Udbhav (Hackathon) -->
+          <div class="tilt-card-wrapper">
+            <div class="event-fullwidth-card tilt-card" style="border-color: var(--border-laser-cyan); box-shadow: 0 15px 45px -10px rgba(0,0,0,0.8), var(--glow-laser-cyan);">
+              <div class="event-media-stage">
+                <img src="udbhav.jpg" alt="Udbhav Hackathon Event" class="clickable-img">
+                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
+              </div>
+              <div class="event-details-stage">
+                <div class="event-badge-row">
+                  <span class="event-category-pill cat-hackathon"><i class="fa-solid fa-trophy"></i> FLAGSHIP HACKATHON</span>
+                  <span class="event-date-pill"><i class="fa-solid fa-fire" style="color:var(--neon-gold);"></i> Flagship Event</span>
+                </div>
+                <h4>Udbhav (Hackathon)</h4>
+                <p>
+                  Udbhav was a flagship hackathon organized under the School of Engineering and Technology in association with the TechMantra Club as a platform to foster student participation, technical creativity, and collaborative coding.
+                </p>
+                <div class="event-venue-pill">
+                  <i class="fa-solid fa-laptop-code"></i> School of Engineering & Technology • TechMantra Flagship Hackathon
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECTION 2: CORE TECHNICAL EVENTS & WORKSHOPS (REMAINING 5 EVENTS) -->
+      <div>
+        <div class="events-category-divider">
+          <span class="core-badge-tag"><i class="fa-solid fa-layer-group"></i> CORE EVENTS</span>
+          <h3>Workshops & <span class="gradient-text">Competitions</span></h3>
+        </div>
+
+        <div class="events-single-column-feed">
+          
+          <!-- Event 1: GitHub & Version Control Workshop -->
+          <div class="tilt-card-wrapper">
+            <div class="event-fullwidth-card tilt-card">
+              <div class="event-media-stage">
+                <img src="github.jpg" alt="GitHub Workshop" class="clickable-img">
+                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
+              </div>
+              <div class="event-details-stage">
+                <div class="event-badge-row">
+                  <span class="event-category-pill cat-workshop"><i class="fa-brands fa-github"></i> WORKSHOP</span>
+                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> SGRRU Computer Lab</span>
+                </div>
+                <h4>GitHub & Version Control Workshop</h4>
+                <p>
+                  Hands-on interactive technical session hosted by TechMantra at SET SGRRU covering Git version control, GitHub repository management, collaboration workflows, branching strategies, and open-source contributions.
+                </p>
+                <div class="event-venue-pill">
+                  <i class="fa-solid fa-laptop-code"></i> Hosted by TechMantra • SGRRU Computer Lab
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 2: QR Hunt -->
+          <div class="tilt-card-wrapper">
+            <div class="event-fullwidth-card tilt-card">
+              <div class="event-media-stage fit-contain">
+                <img src="QR.jpg" alt="QR Event" class="clickable-img" onerror="this.onerror=null; this.src='OR.jpg';">
+                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
+              </div>
+              <div class="event-details-stage">
+                <div class="event-badge-row">
+                  <span class="event-category-pill cat-workshop"><i class="fa-solid fa-qrcode"></i> INTERACTIVE EVENT</span>
+                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> SET SGRRU</span>
+                </div>
+                <h4>QR Hunt</h4>
+                <p>
+                  The QR Hunt was conducted under the School of Engineering and Technology in collaboration with the TechMantra Club to provide students with an engaging and interactive learning experience solving challenges.
+                </p>
+                <div class="event-venue-pill">
+                  <i class="fa-solid fa-building-columns"></i> School of Engineering & Technology • TechMantra Club
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 3: Portfolio-I -->
+          <div class="tilt-card-wrapper">
+            <div class="event-fullwidth-card tilt-card">
+              <div class="event-media-stage fit-contain">
+                <img src="profolio.jpg" alt="Portfolio-I Session" class="clickable-img">
+                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
+              </div>
+              <div class="event-details-stage">
+                <div class="event-badge-row">
+                  <span class="event-category-pill cat-portfolio"><i class="fa-solid fa-id-card"></i> PORTFOLIO BUILDING</span>
+                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> SET SGRRU</span>
+                </div>
+                <h4>Portfolio-I</h4>
+                <p>
+                  Portfolio-I was organized by the School of Engineering and Technology and the TechMantra Club to help students build and present their academic and technical portfolios for internships and career opportunities.
+                </p>
+                <div class="event-venue-pill">
+                  <i class="fa-solid fa-graduation-cap"></i> School of Engineering & Technology • TechMantra Club
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 4: Portfolio-II -->
+          <div class="tilt-card-wrapper">
+            <div class="event-fullwidth-card tilt-card">
+              <div class="event-media-stage fit-contain">
+                <img src="Portfolio-II.jpg" alt="Portfolio-II Session" class="clickable-img">
+                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
+              </div>
+              <div class="event-details-stage">
+                <div class="event-badge-row">
+                  <span class="event-category-pill cat-portfolio"><i class="fa-solid fa-diagram-project"></i> REFINEMENT SESSION</span>
+                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> Follow-up Session</span>
+                </div>
+                <h4>Portfolio-II</h4>
+                <p>
+                  Portfolio-II served as a follow-up to the initial portfolio session, conducted under the School of Engineering and Technology in association with the TechMantra Club to refine student portfolios through feedback and guidance.
+                </p>
+                <div class="event-venue-pill">
+                  <i class="fa-solid fa-briefcase"></i> School of Engineering & Technology • TechMantra Club
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 5: Photography Competition -->
+          <div class="tilt-card-wrapper">
+            <div class="event-fullwidth-card tilt-card">
+              <div class="event-media-stage">
+                <img src="photography.jpg" alt="Photography Competition" class="clickable-img">
+                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
+              </div>
+              <div class="event-details-stage">
+                <div class="event-badge-row">
+                  <span class="event-category-pill cat-special" style="background: rgba(236, 72, 153, 0.2); color: #f472b6; border-color: rgba(236, 72, 153, 0.4);"><i class="fa-solid fa-camera"></i> COMPETITION</span>
+                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> SGRRU Campus</span>
+                </div>
+                <h4>Photography & Visual Storytelling Contest</h4>
+                <p>
+                  Creative visual competition hosted by TechMantra at Shri Guru Ram Rai University, encouraging students to showcase creative perspective, campus aesthetics, and visual storytelling.
+                </p>
+                <div class="event-venue-pill">
+                  <i class="fa-solid fa-award"></i> Hosted by TechMantra • SGRRU Campus Contest
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQs Accordion -->
+  <section id="faq" style="background: rgba(4, 7, 16, 0.65);">
+    <div class="container" style="max-width: 840px;">
+      <div class="section-title-wrap">
+        <span class="section-badge"><i class="fa-solid fa-circle-question"></i> FAQs</span>
+        <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+      </div>
+
+      <div class="glass-card-3d" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <details style="cursor: pointer; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass);" open>
+          <summary style="font-weight: 800; color: #fff; font-size: 1.1rem; font-family: var(--font-heading);">Who can apply for TechMantra membership?</summary>
+          <p style="color: var(--text-muted); margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.65;">
+            Students enrolled in B.Tech CSE, BCA, MCA, B.Sc IT, or B.Sc CS at the School of Engineering & Technology (SET), Shri Guru Ram Rai University can submit their application!
+          </p>
+        </details>
+
+        <details style="cursor: pointer; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass);">
+          <summary style="font-weight: 800; color: #fff; font-size: 1.1rem; font-family: var(--font-heading);">What is the selection and interview process?</summary>
+          <p style="color: var(--text-muted); margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.65;">
+            After submitting your online request, our executive team reviews your application details and contacts you via phone or WhatsApp to schedule a short technical interaction call.
+          </p>
+        </details>
+
+        <details style="cursor: pointer; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass);">
+          <summary style="font-weight: 800; color: #fff; font-size: 1.1rem; font-family: var(--font-heading);">Do I need prior coding experience to join TechMantra?</summary>
+          <p style="color: var(--text-muted); margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.65;">
+            Not at all! Beginners as well as experienced developers are welcome. We provide peer mentorship, learning roadmaps, and hands-on guidance for all skill levels.
+          </p>
+        </details>
+
+        <details style="cursor: pointer; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass);">
+          <summary style="font-weight: 800; color: #fff; font-size: 1.1rem; font-family: var(--font-heading);">What technical domains and skills does the club focus on?</summary>
+          <p style="color: var(--text-muted); margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.65;">
+            We focus on Full-Stack Web Development, Artificial Intelligence & Machine Learning, Git/GitHub version control, and Data Structures & Algorithms.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-brand">
+            <img src="logo.jpg" alt="Logo" class="logo-img">
+            <div class="logo-text-box">
+              <span class="logo-title">TECHMANTRA</span>
+              <span class="logo-subtitle">SET • SGRRU DEHRADUN</span>
+            </div>
+          </div>
+          <p>The premier student technology club under the School of Engineering and Technology (SET), Shri Guru Ram Rai University, Dehradun.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#about"><i class="fa-solid fa-angle-right" style="color:var(--neon-cyan); font-size:0.8rem;"></i> About Club</a></li>
+            <li><a href="#events"><i class="fa-solid fa-angle-right" style="color:var(--neon-cyan); font-size:0.8rem;"></i> Club Events</a></li>
+            <li><a href="https://forms.gle/WoXGHb1AdW6pxn796" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-angle-right" style="color:var(--neon-cyan); font-size:0.8rem;"></i> Membership Form</a></li>
+            <li><a href="#faq"><i class="fa-solid fa-angle-right" style="color:var(--neon-cyan); font-size:0.8rem;"></i> FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Location</h4>
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+            <i class="fa-solid fa-location-dot" style="color:var(--neon-cyan);"></i> School of Engineering & Technology, SGRRU Patel Nagar Campus, Dehradun, Uttarakhand.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 TechMantra - SET, Shri Guru Ram Rai University. All rights reserved.</span>
+        <span>Crafted for SGRRU Engineers & Innovators.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Fullscreen Photo Viewer Modal -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <button class="lightbox-close-btn" id="btnCloseLightbox">&times;</button>
+    <div class="lightbox-content-box">
+      <img src="" alt="Enlarged View" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-caption" id="lightboxCaption">TechMantra Event Photo</div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Canvas Confetti Container -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
