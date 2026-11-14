@@ -1425,3 +1425,78 @@ footer {
   }
 }
 
+
+/* ==========================================================================
+   Upcoming Events
+   ========================================================================== */
+.upcoming-card {
+  border-color: var(--border-laser-cyan);
+  box-shadow: 0 15px 45px -10px rgba(0,0,0,0.8), var(--glow-laser-cyan);
+}
+
+.poster-stage {
+  height: 480px;
+  background: #000;
+}
+
+.poster-stage .clickable-img {
+  object-fit: contain;
+}
+
+.upcoming-games {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.game-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #e0f2fe;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-glass-bright);
+}
+
+.prize-chip {
+  color: #000;
+  background: linear-gradient(135deg, #ffe600, #00f0ff);
+  border-color: transparent;
+}
+
+.upcoming-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.upcoming-contact i {
+  color: var(--neon-cyan);
+}
+
+.upcoming-contact a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.upcoming-contact a:hover {
+  color: var(--neon-cyan);
+}
+
+@media (max-width: 960px) {
+  .poster-stage { height: 420px; }
+}
+
+@media (max-width: 480px) {
+  .poster-stage { height: 340px; }
+}
