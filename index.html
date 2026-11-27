@@ -2,493 +2,595 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>TechMantra - Official Tech Club | School of Engineering & Technology | SGRRU</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Coding &amp; Digital Innovation Club | SGRRU Dehradun</title>
+  <meta name="description" content="Coding &amp; Digital Innovation Club at Shri Guru Ram Rai University, Dehradun. Hackathons, workshops, esports tournaments and career sessions, open to students of every course.">
+  <meta name="author" content="Coding &amp; Digital Innovation Club">
+  <meta name="theme-color" content="#080a16">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Coding &amp; Digital Innovation Club">
+  <meta property="og:title" content="Coding &amp; Digital Innovation Club | SGRRU Dehradun">
+  <meta property="og:description" content="Hackathons, workshops, esports and career sessions at SGRRU. Open to every course.">
+  <meta property="og:image" content="logo.jpg">
+  <link rel="icon" href="logo.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #080a16;
+      --panel: #0f1226;
+      --panel-2: #151937;
+      --line: #252a4d;
+      --text: #eef0fb;
+      --muted: #9aa1c4;
+      --cyan: #22d3ee;
+      --violet: #7c6cf6;
+      --magenta: #e5408f;
+      --grad: conic-gradient(from 0deg, var(--cyan), var(--violet), var(--magenta), var(--cyan));
+      --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+      --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+      --wrap: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--cyan); color: #000; padding: .6rem 1rem; z-index: 100; }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: .8rem 1.4rem; border-radius: 999px;
+      font: 600 1rem var(--body); text-decoration: none; cursor: pointer;
+      border: 1.5px solid var(--line); background: transparent; color: var(--text);
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .btn:hover { border-color: var(--muted); }
+    .btn-solid { background: var(--text); color: var(--ink); border-color: var(--text); }
+    .btn-solid:hover { background: #fff; border-color: #fff; transform: translateY(-2px); }
+    .btn .ig { margin-right: .5rem; }
+
+    /* ---------- Header ---------- */
+    header.site {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 10, 22, .86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.2rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font: 700 1.1rem var(--display); line-height: 1.15; }
+    .brand img { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; background: #fff; }
+    nav ul { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: .98rem; }
+    nav a:hover { color: var(--text); }
+    nav a.btn { color: var(--ink); padding: .55rem 1.1rem; }
+    .menu-btn {
+      display: none; background: none; border: 1.5px solid var(--line); color: var(--text);
+      border-radius: 10px; padding: .5rem .8rem; font: 600 .95rem var(--body); cursor: pointer;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
+    .hero-grid { display: block; max-width: 48rem; }
+    .hero-kicker { color: var(--muted); font-size: 1rem; margin-bottom: 1.25rem; }
+    .hero h1 { font-size: clamp(2.8rem, 8.2vw, 6rem); font-weight: 800; letter-spacing: -0.04em; }
+    .hero h1 span { display: block; background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-sub { max-width: 34rem; margin-top: 1.5rem; color: var(--muted); font-size: 1.15rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+
+    .emblem { position: relative; width: 6.5rem; aspect-ratio: 1; margin-bottom: 1.75rem; display: grid; place-items: center; }
+    .emblem::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      background: var(--grad);
+      animation: spin 14s linear infinite;
+      -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%);
+              mask: radial-gradient(circle, transparent 66%, #000 67%);
+    }
+    .emblem::after {
+      content: ""; position: absolute; inset: 6%; border-radius: 50%;
+      background: var(--grad); filter: blur(18px); opacity: .3; z-index: -1;
+      animation: spin 14s linear infinite;
+    }
+    .emblem img { width: 86%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: #fff; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+    .fact { padding: 1.4rem 1.2rem 0 0; }
+    .fact b { display: block; font: 800 clamp(1.8rem, 4vw, 2.6rem) var(--display); letter-spacing: -0.03em; }
+    .fact span { color: var(--muted); font-size: .95rem; }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--line); }
+    .head { max-width: 40rem; margin: 0 0 2.5rem; }
+    .head h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+    .head p { color: var(--muted); margin-top: 1rem; }
+    .done-tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+    .small-label { color: var(--cyan); font-weight: 600; font-size: .95rem; margin-bottom: .8rem; }
+
+    /* What we do */
+    .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .way { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem; }
+    .way h3 { font-size: 1.5rem; margin-bottom: .7rem; }
+    .way p { color: var(--muted); font-size: 1rem; }
+    .way:nth-child(3n+1) { border-top: 3px solid var(--cyan); }
+    .way:nth-child(3n+2) { border-top: 3px solid var(--violet); }
+    .way:nth-child(3n) { border-top: 3px solid var(--magenta); }
+
+    /* Latest event */
+    .latest { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+    .poster { all: unset; cursor: zoom-in; display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+    .poster:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .poster img { width: 100%; height: auto; }
+    .latest h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+    .latest p { color: var(--muted); margin-top: 1rem; max-width: 34rem; }
+    .games { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+    .games li { border: 1px solid var(--line); border-radius: 999px; padding: .4rem 1rem; font-weight: 500; }
+    .games li.prize { border-color: var(--magenta); color: #ff9bc6; }
+    .contacts { display: flex; flex-wrap: wrap; gap: .6rem 2rem; color: var(--muted); }
+    .contacts a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line); }
+    .contacts a:hover { border-color: var(--cyan); }
+    .note { margin-top: 1.2rem; font-size: .95rem; color: var(--muted); }
+
+    /* Event history */
+    .history { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .row { display: grid; grid-template-columns: 11rem 1fr 7.5rem; gap: 1.5rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+    .row .when { color: var(--muted); font-size: .98rem; }
+    .row h3 { font-size: 1.4rem; margin-bottom: .35rem; }
+    .row p { color: var(--muted); font-size: .98rem; max-width: 40rem; }
+    .row .where { display: block; margin-top: .4rem; font-size: .9rem; color: var(--cyan); }
+    .thumb { all: unset; cursor: zoom-in; display: block; width: 7.5rem; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+    .thumb:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .thumb:hover img { transform: scale(1.06); }
+    .row.flagship h3::after {
+      content: "Flagship"; margin-left: .7rem; padding: .15rem .65rem; border-radius: 999px;
+      font: 600 .78rem var(--body); letter-spacing: 0; vertical-align: middle;
+      background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #05060f;
+    }
+
+    /* Follow band */
+    .follow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.6rem, 4vw, 2.6rem); }
+    .follow h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+    .follow p { color: var(--muted); margin-top: .6rem; max-width: 32rem; }
+
+    /* FAQ */
+    .faq { max-width: 46rem; }
+    details { border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
+    details:first-child { border-top: 1px solid var(--line); }
+    summary { cursor: pointer; font: 700 1.2rem var(--display); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--cyan); font-size: 1.5rem; line-height: 1; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); margin-top: .8rem; max-width: 40rem; }
+
+    /* Join */
+    .join { text-align: center; }
+    .join .head { margin: 0 auto 2.5rem; }
+    .join .hero-cta { justify-content: center; }
+    .courses { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; padding: 0; list-style: none; color: var(--muted); }
+    .courses li { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; font-size: .95rem; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 3rem 0 2.5rem; color: var(--muted); font-size: .98rem; }
+    .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+    footer h4 { margin: 0 0 .8rem; color: var(--text); font: 700 1.05rem var(--display); }
+    footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    .foot .brand { margin-bottom: 1rem; color: var(--text); }
+    .legal { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .9rem; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; background: rgba(4, 5, 12, .94); padding: 1.5rem; }
+    .lightbox.open { display: grid; }
+    .lightbox figure { margin: 0; max-width: 100%; text-align: center; }
+    .lightbox img { max-height: 82vh; max-width: 100%; margin-inline: auto; border-radius: 10px; }
+    .lightbox figcaption { margin-top: .8rem; color: var(--muted); font-size: .95rem; }
+    .lightbox button { position: absolute; top: calc(1rem + env(safe-area-inset-top, 0px)); right: 1rem; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1.1rem; font: 600 .95rem var(--body); cursor: pointer; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 880px) {
+      .menu-btn { display: block; }
+      nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--ink); border-bottom: 1px solid var(--line); display: none; }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.25rem 1.2rem; }
+      nav li a { display: block; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+      nav li:last-child a { border: 0; margin-top: .8rem; text-align: center; }
+      .latest { grid-template-columns: 1fr; }
+      .brand { font-size: .98rem; }
+      .ways { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .fact { padding-bottom: 1rem; }
+      .row { grid-template-columns: 1fr 6rem; }
+      .row .when { grid-column: 1 / -1; }
+      .thumb { width: 6rem; }
+      .foot { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .emblem::before, .emblem::after { animation: none; }
+      .btn, .thumb img { transition: none; }
+    }
   
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="TechMantra is the premier student technology & innovation club under the School of Engineering and Technology (SET), Shri Guru Ram Rai University (SGRRU), Dehradun.">
-  <meta name="keywords" content="TechMantra, SGRRU, Shri Guru Ram Rai University, School of Engineering and Technology, SET SGRRU, Tech Club, Coding Club Dehradun, BTech CSE, BCA, MCA, BSc IT, BSc CS">
-  <meta name="author" content="TechMantra Executive Team">
-
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+    /* ---------- Winners marquee ---------- */
+    .gallery-head { margin-top: clamp(2.5rem, 6vw, 4rem); }
+    .gallery-head h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+    .gallery-head p { color: var(--muted); margin-top: .5rem; }
+    .marquee { overflow: hidden; margin-top: 1.5rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .marquee-track { display: flex; gap: 1rem; width: max-content; animation: marquee 45s linear infinite; }
+    .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+    .shot { all: unset; cursor: zoom-in; flex: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+    .shot:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .shot img { display: block; height: clamp(220px, 32vw, 320px); width: auto; transition: transform .3s; }
+    .shot:hover img { transform: scale(1.03); }
+    @keyframes marquee { to { transform: translateX(calc(-50% - .5rem)); } }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+      .marquee-track { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Interactive Cyber Canvas Background -->
-  <canvas id="particles-canvas"></canvas>
-
-  <!-- Ambient Dynamic Cursor Spotlight -->
-  <div id="cursor-glow"></div>
-
-  <!-- Navigation Bar -->
-  <header class="header-nav" id="navbar">
-    <div class="container nav-container">
-      <a href="#" class="logo-brand">
-        <div class="logo-img-box">
-          <img src="logo.jpg" alt="TechMantra Logo" class="logo-img">
-        </div>
-        <div class="logo-text-box">
-          <span class="logo-title">TECHMANTRA</span>
-          <span class="logo-subtitle">SET • SGRRU DEHRADUN</span>
-        </div>
-      </a>
-
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About Us</a></li>
-        <li><a href="#upcoming" class="nav-link">Upcoming</a></li>
-        <li><a href="#events" class="nav-link">Events</a></li>
-        <li><a href="#faq" class="nav-link">FAQs</a></li>
-        <li><a href="https://forms.gle/WoXGHb1AdW6pxn796" class="nav-link" target="_blank" rel="noopener noreferrer">Join Club</a></li>
-        <li class="mobile-menu-cta">
-          <a href="https://forms.gle/WoXGHb1AdW6pxn796" class="btn btn-primary" style="width: 100%; padding: 0.75rem 1rem;" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-paper-plane"></i> Apply Now
-          </a>
-        </li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://forms.gle/WoXGHb1AdW6pxn796" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
-          <i class="fa-solid fa-paper-plane"></i> Apply Now
-        </a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="logo.jpg" alt="">Coding &amp; Digital Innovation</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#latest">Recent event</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://www.instagram.com/coding_and_digital_innovation/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a class="btn btn-solid" href="https://forms.gle/WoXGHb1AdW6pxn796" target="_blank" rel="noopener noreferrer">Join the club</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-section" id="home">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="hero-uni-badge">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <span>School of Engineering & Technology (SET) | Shri Guru Ram Rai University</span>
-        </div>
-        
-        <h1 class="hero-title">
-          Build. Learn. <span class="gradient-text">Lead.</span>
-        </h1>
-        
-        <p class="hero-subtitle">
-          The official technical club of the School of Engineering & Technology, SGRRU. Join a community passionate about coding, innovation, hackathons, and technology.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="https://forms.gle/WoXGHb1AdW6pxn796" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-rocket"></i> Submit Application 2026
-          </a>
-          <a href="#events" class="btn btn-secondary btn-lg">
-            <i class="fa-regular fa-calendar-days"></i> View Events
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-visual-stage">
-        <div class="hero-3d-card tilt-card">
-          <div class="hero-3d-inner">
-            <img src="logo.jpg" alt="TechMantra Logo" class="hero-img">
-            <div class="hero-card-overlay">
-              <span class="hero-badge-pill"><i class="fa-solid fa-code"></i> SET SGRRU Tech Hub</span>
-              <span style="color: var(--neon-cyan); font-size: 0.88rem; font-weight: 800; font-family: var(--font-mono); text-shadow: 0 0 10px var(--neon-cyan);">● 2026 ACTIVE</span>
-            </div>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="emblem">
+            <img src="logo.jpg" alt="Club logo">
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="section-badge"><i class="fa-solid fa-circle-info"></i> About TechMantra</span>
-        <h2 class="section-title">Fostering Tech Leadership at <span class="gradient-text">SET SGRRU</span></h2>
-        <p class="section-desc">
-          Operating under the School of Engineering & Technology at Shri Guru Ram Rai University, TechMantra is a vibrant hub where curiosity meets engineering precision.
-        </p>
-      </div>
-
-      <div class="about-grid">
-        <div class="tilt-card-wrapper">
-          <div class="glass-card-3d feature-card tilt-card">
-            <div class="feature-icon-box layer-z-20">
-              <i class="fa-solid fa-code"></i>
-            </div>
-            <h3 class="layer-z-10">Hands-on Skill Building</h3>
-            <p class="layer-z-10">We host codelabs, developer bootcamps, and practical workshops covering full-stack web development, Python, AI, and software engineering.</p>
+          <p class="hero-kicker">Shri Guru Ram Rai University, Dehradun</p>
+          <h1>Coding &amp;<span>Digital Innovation</span></h1>
+          <p class="hero-sub">A student club for anyone who wants to code, compete and create. We run hackathons, workshops, esports tournaments and career sessions, and every course is welcome.</p>
+          <div class="hero-cta">
+            <a class="btn btn-solid" href="https://forms.gle/WoXGHb1AdW6pxn796" target="_blank" rel="noopener noreferrer">Join the club</a>
+            <a class="btn" href="#events">See our events</a>
+            <a class="btn" href="https://www.instagram.com/coding_and_digital_innovation/" target="_blank" rel="noopener noreferrer"><svg class="ig" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
           </div>
         </div>
 
-        <div class="tilt-card-wrapper">
-          <div class="glass-card-3d feature-card tilt-card">
-            <div class="feature-icon-box layer-z-20">
-              <i class="fa-solid fa-trophy"></i>
-            </div>
-            <h3 class="layer-z-10">Hackathons & Competitions</h3>
-            <p class="layer-z-10">Compete in intra-university and national hackathons, code sprints, and cybersecurity challenges with mentorship from senior students.</p>
-          </div>
+        <dl class="facts" style="margin-bottom:0">
+          <div class="fact"><b>8+</b><span>Hackathons, workshops and tournaments held</span></div>
+          <div class="fact"><b>Any course</b><span>Every course and every field is welcome</span></div>
+          <div class="fact"><b>3</b><span>Esports titles run at Showdown 2026</span></div>
+          <div class="fact"><b>Dehradun</b><span>Patel Nagar campus</span></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="head">
+          <h2>A club for anyone who wants to build, compete and learn.</h2>
+          <p>The Coding &amp; Digital Innovation Club is run by students at Shri Guru Ram Rai University. You don't need to study computer science. If you're curious about technology, ideas or gaming, there is a place for you.</p>
         </div>
 
-        <div class="tilt-card-wrapper">
-          <div class="glass-card-3d feature-card tilt-card">
-            <div class="feature-icon-box layer-z-20">
-              <i class="fa-solid fa-users-viewfinder"></i>
-            </div>
-            <h3 class="layer-z-10">Peer Network & Guidance</h3>
-            <p class="layer-z-10">Connect with passionate tech enthusiasts, share learning resources, and prepare for campus placement interviews.</p>
+        <div class="ways">
+          <article class="way">
+            <h3>Hackathons</h3>
+            <p>Team up, build a working project in a fixed time and present it to judges. Udbhav is our flagship hackathon.</p>
+          </article>
+          <article class="way">
+            <h3>Workshops</h3>
+            <p>Hands-on sessions on Git and GitHub, web development, Python and AI, taught by senior students.</p>
+          </article>
+          <article class="way">
+            <h3>Esports tournaments</h3>
+            <p>Campus tournaments in BGMI, Tekken 8 and Free Fire, with prize pools for the winners.</p>
+          </article>
+          <article class="way">
+            <h3>Career sessions</h3>
+            <p>Build a portfolio, get feedback on it, and prepare for internships and placements.</p>
+          </article>
+          <article class="way">
+            <h3>Startup ideas</h3>
+            <p>Pitch your idea to mentors from EDII and learn the basics of turning it into a business.</p>
+          </article>
+          <article class="way">
+            <h3>Creative contests</h3>
+            <p>QR Hunt, photography and visual storytelling contests for people who like to create.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest event -->
+    <section class="block" id="latest">
+      <div class="wrap latest">
+        <button class="poster" type="button" data-full="esports.jpg" data-caption="Esports Showdown 2026 poster" aria-label="View the Esports Showdown 2026 poster full size">
+          <img src="esports.jpg" alt="Esports Showdown 2026 poster showing BGMI, Tekken 8 and Free Fire" loading="lazy">
+        </button>
+        <div>
+          <span class="done-tag">Completed</span>
+          <h2>Esports Showdown 2026</h2>
+          <p>Our campus esports tournament brought players together, with a prize pool of up to ₹35K. Players competed across three games and the winners took home the prizes.</p>
+          <ul class="games">
+            <li>BGMI</li>
+            <li>Tekken 8</li>
+            <li>Free Fire</li>
+            <li class="prize">Prize pool up to ₹35K</li>
+          </ul>
+          <p class="note">Registrations are closed. Follow us on Instagram for photos and the next tournament.</p>
+          <div class="hero-cta" style="margin-top:1.2rem">
+            <a class="btn" href="https://www.instagram.com/coding_and_digital_innovation/" target="_blank" rel="noopener noreferrer"><svg class="ig" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Follow on Instagram</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Upcoming Events Section -->
-  <section id="upcoming">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="section-badge"><i class="fa-solid fa-bolt"></i> Coming Soon</span>
-        <h2 class="section-title">Upcoming <span class="gradient-text">Events</span></h2>
-        <p class="section-desc">Mark your calendars! Here's what's next at the School of Engineering & Technology, SGRRU.</p>
+      <div class="wrap gallery-head"><h3>Winners on stage</h3><p>Prize cheques handed over at Esports Showdown 2026. Hover to pause, tap a photo to enlarge.</p></div>
+      <div class="marquee" aria-label="Esports Showdown 2026 winner photos">
+        <div class="marquee-track"><button class="shot" type="button" data-full="fd422cb1-ef0c-4671-99dc-a06fb01acae3.jpeg" data-caption="BGMI winner Krull XD, ₹1000 prize" aria-label="View photo: BGMI winner Krull XD, ₹1000 prize"><img src="fd422cb1-ef0c-4671-99dc-a06fb01acae3.jpeg" alt="BGMI winner Krull XD, ₹1000 prize" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="6b3cd400-8723-49c1-8c52-92e5b577dd15.jpeg" data-caption="Winners and participants at Esports Showdown 2026" aria-label="View photo: Winners and participants at Esports Showdown 2026"><img src="6b3cd400-8723-49c1-8c52-92e5b577dd15.jpeg" alt="Winners and participants at Esports Showdown 2026" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="a24e7a47-44b9-4b67-8e0a-1ae137356abb.jpeg" data-caption="BGMI winners Heaven Star, ₹3500 prize" aria-label="View photo: BGMI winners Heaven Star, ₹3500 prize"><img src="a24e7a47-44b9-4b67-8e0a-1ae137356abb.jpeg" alt="BGMI winners Heaven Star, ₹3500 prize" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="d3df52cb-72ac-4112-9fd1-c7b3d589d5ca.jpeg" data-caption="Free Fire Max winners Team Last Foxy, ₹2000 prize" aria-label="View photo: Free Fire Max winners Team Last Foxy, ₹2000 prize"><img src="d3df52cb-72ac-4112-9fd1-c7b3d589d5ca.jpeg" alt="Free Fire Max winners Team Last Foxy, ₹2000 prize" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="dddf2e49-349a-4e57-aa55-9d86aa7f509d.jpeg" data-caption="Tekken 8 winner, ₹2000 prize" aria-label="View photo: Tekken 8 winner, ₹2000 prize"><img src="dddf2e49-349a-4e57-aa55-9d86aa7f509d.jpeg" alt="Tekken 8 winner, ₹2000 prize" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="e593116e-65aa-4ee2-ae54-17454c58b727.jpeg" data-caption="Free Fire Max winners Team Havoc, ₹5000 prize" aria-label="View photo: Free Fire Max winners Team Havoc, ₹5000 prize"><img src="e593116e-65aa-4ee2-ae54-17454c58b727.jpeg" alt="Free Fire Max winners Team Havoc, ₹5000 prize" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="fd422cb1-ef0c-4671-99dc-a06fb01acae3.jpeg" data-caption="BGMI winner Krull XD, ₹1000 prize" tabindex="-1" aria-hidden="true"><img src="fd422cb1-ef0c-4671-99dc-a06fb01acae3.jpeg" alt="" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="6b3cd400-8723-49c1-8c52-92e5b577dd15.jpeg" data-caption="Winners and participants at Esports Showdown 2026" tabindex="-1" aria-hidden="true"><img src="6b3cd400-8723-49c1-8c52-92e5b577dd15.jpeg" alt="" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="a24e7a47-44b9-4b67-8e0a-1ae137356abb.jpeg" data-caption="BGMI winners Heaven Star, ₹3500 prize" tabindex="-1" aria-hidden="true"><img src="a24e7a47-44b9-4b67-8e0a-1ae137356abb.jpeg" alt="" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="d3df52cb-72ac-4112-9fd1-c7b3d589d5ca.jpeg" data-caption="Free Fire Max winners Team Last Foxy, ₹2000 prize" tabindex="-1" aria-hidden="true"><img src="d3df52cb-72ac-4112-9fd1-c7b3d589d5ca.jpeg" alt="" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="dddf2e49-349a-4e57-aa55-9d86aa7f509d.jpeg" data-caption="Tekken 8 winner, ₹2000 prize" tabindex="-1" aria-hidden="true"><img src="dddf2e49-349a-4e57-aa55-9d86aa7f509d.jpeg" alt="" loading="lazy" decoding="async"></button><button class="shot" type="button" data-full="e593116e-65aa-4ee2-ae54-17454c58b727.jpeg" data-caption="Free Fire Max winners Team Havoc, ₹5000 prize" tabindex="-1" aria-hidden="true"><img src="e593116e-65aa-4ee2-ae54-17454c58b727.jpeg" alt="" loading="lazy" decoding="async"></button></div>
       </div>
 
-      <div class="events-single-column-feed">
-        <div class="tilt-card-wrapper">
-          <div class="event-fullwidth-card upcoming-card tilt-card">
-            <div class="event-media-stage poster-stage">
-              <img src="esports.jpg" alt="Esports Showdown 2026 Poster" class="clickable-img">
-              <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Poster</div>
-            </div>
-            <div class="event-details-stage">
-              <div class="event-badge-row">
-                <span class="event-category-pill cat-hackathon"><i class="fa-solid fa-gamepad"></i> ESPORTS</span>
-                <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> Starts 16 Nov 2026</span>
-              </div>
-              <h4>Esports Showdown 2026</h4>
-              <p>
-                Compete in BGMI, Tekken 8 and Free Fire at SGRRU's biggest esports tournament, presented by the Coding &amp; Digital Innovation Club. Prize pool worth up to ₹35K. T&amp;C applied.
-              </p>
-              <div class="upcoming-games">
-                <span class="game-chip"><i class="fa-solid fa-crosshairs"></i> BGMI</span>
-                <span class="game-chip"><i class="fa-solid fa-hand-fist"></i> Tekken 8</span>
-                <span class="game-chip"><i class="fa-solid fa-fire"></i> Free Fire</span>
-                <span class="game-chip prize-chip"><i class="fa-solid fa-trophy"></i> Prize Pool up to ₹35K</span>
-              </div>
-              <div class="upcoming-contact">
-                <span><i class="fa-solid fa-phone"></i> Pranjal: <a href="tel:+917668698147">7668698147</a></span>
-                <span><i class="fa-solid fa-phone"></i> Zubair: <a href="tel:+919217937924">9217937924</a></span>
-              </div>
-              <div class="event-venue-pill">
-                <i class="fa-solid fa-qrcode"></i> Scan the QR code on the poster to register
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Events Section -->
-  <section id="events" style="background: rgba(4, 7, 16, 0.65);">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="section-badge"><i class="fa-regular fa-calendar-days"></i> Events & Highlights</span>
-        <h2 class="section-title">Club <span class="gradient-text">Events Showcase</span></h2>
-        <p class="section-desc">Explore our flagship initiatives, hackathons, and technical workshops conducted under the School of Engineering & Technology, SGRRU.</p>
-      </div>
-
-      <!-- SECTION 1: SPECIAL EVENTS UNDER TECHMANTRA (TOP 2 EVENTS) -->
-      <div style="margin-bottom: 4rem;">
-        <div class="events-category-divider">
-          <span class="special-badge-tag"><i class="fa-solid fa-star"></i> SPECIAL INITIATIVES (2)</span>
-          <h3>Special <span class="gradient-text">TechMantra Events</span></h3>
+    <!-- Event history -->
+    <section class="block" id="events">
+      <div class="wrap">
+        <div class="head">
+          <h2>Everything we have run so far.</h2>
+          <p>Select a photo to view it full size.</p>
         </div>
 
-        <div class="events-single-column-feed">
-          
-          <!-- Special Event 1: EDII Idea Pitching Session -->
-          <div class="tilt-card-wrapper">
-            <div class="event-fullwidth-card tilt-card" style="border-color: var(--border-laser-pink); box-shadow: 0 15px 45px -10px rgba(0,0,0,0.8), var(--glow-laser-pink);">
-              <div class="event-media-stage">
-                <div class="event-media-group">
-                  <img src="edii.jpg" alt="EDII Idea Pitching Session (Photo 1)" class="clickable-img">
-                  <img src="edii2.jpg" alt="EDII Idea Pitching Session (Photo 2)" class="clickable-img">
-                </div>
-                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photos</div>
-              </div>
-              <div class="event-details-stage">
-                <div class="event-badge-row">
-                  <span class="event-category-pill cat-special"><i class="fa-solid fa-star"></i> SPECIAL EVENT</span>
-                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> 30 Jan 2026</span>
-                </div>
-                <h4>EDII Idea Pitching Session</h4>
-                <p>
-                  TechMantra members participated in an exclusive idea pitching session organized with representatives from EDII. Students presented innovative startup ideas, received expert feedback, and explored entrepreneurship fundamentals.
-                </p>
-                <div class="event-venue-pill">
-                  <i class="fa-solid fa-building-columns"></i> SGRRU Patel Nagar Campus • EDII Entrepreneurship Session
-                </div>
-              </div>
+        <ol class="history">
+          <li class="row">
+            <span class="when">Campus tournament</span>
+            <div>
+              <h3>Esports Showdown 2026</h3>
+              <p>A campus esports tournament in BGMI, Tekken 8 and Free Fire with a prize pool of up to ₹35K.</p>
+              <span class="where">SGRRU campus</span>
             </div>
-          </div>
+            <button class="thumb" type="button" data-full="esports.jpg" data-caption="Esports Showdown 2026"><img src="esports.jpg" alt="Esports Showdown 2026 poster" loading="lazy"></button>
+          </li>
 
-          <!-- Special Event 2: Udbhav (Hackathon) -->
-          <div class="tilt-card-wrapper">
-            <div class="event-fullwidth-card tilt-card" style="border-color: var(--border-laser-cyan); box-shadow: 0 15px 45px -10px rgba(0,0,0,0.8), var(--glow-laser-cyan);">
-              <div class="event-media-stage">
-                <img src="udbhav.jpg" alt="Udbhav Hackathon Event" class="clickable-img">
-                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
-              </div>
-              <div class="event-details-stage">
-                <div class="event-badge-row">
-                  <span class="event-category-pill cat-hackathon"><i class="fa-solid fa-trophy"></i> FLAGSHIP HACKATHON</span>
-                  <span class="event-date-pill"><i class="fa-solid fa-fire" style="color:var(--neon-gold);"></i> Flagship Event</span>
-                </div>
-                <h4>Udbhav (Hackathon)</h4>
-                <p>
-                  Udbhav was a flagship hackathon organized under the School of Engineering and Technology in association with the TechMantra Club as a platform to foster student participation, technical creativity, and collaborative coding.
-                </p>
-                <div class="event-venue-pill">
-                  <i class="fa-solid fa-laptop-code"></i> School of Engineering & Technology • TechMantra Flagship Hackathon
-                </div>
-              </div>
+          <li class="row flagship">
+            <span class="when">Flagship hackathon</span>
+            <div>
+              <h3>Udbhav</h3>
+              <p>Our flagship hackathon, organised with the School of Engineering &amp; Technology. Teams build projects together and compete for the trophies.</p>
+              <span class="where">School of Engineering &amp; Technology</span>
             </div>
-          </div>
+            <button class="thumb" type="button" data-full="udbhav.jpg" data-caption="Udbhav hackathon"><img src="udbhav.jpg" alt="Udbhav hackathon winners holding trophies" loading="lazy"></button>
+          </li>
 
+          <li class="row">
+            <span class="when">30 Jan 2026</span>
+            <div>
+              <h3>EDII idea pitching session</h3>
+              <p>Members pitched startup ideas to EDII representatives, received expert feedback and learned entrepreneurship basics.</p>
+              <span class="where">SGRRU Patel Nagar campus</span>
+            </div>
+            <button class="thumb" type="button" data-full="edii.jpg" data-caption="EDII idea pitching session"><img src="edii.jpg" alt="Trophy presentation at the EDII idea pitching session" loading="lazy"></button>
+          </li>
+
+          <li class="row">
+            <span class="when">Follow-up session</span>
+            <div>
+              <h3>Portfolio-II</h3>
+              <p>A follow-up to Portfolio-I where students refined their portfolios with feedback and guidance.</p>
+              <span class="where">School of Engineering &amp; Technology</span>
+            </div>
+            <button class="thumb" type="button" data-full="Portfolio-II.jpg" data-caption="Portfolio-II session"><img src="Portfolio-II.jpg" alt="Students working on portfolios in the computer lab" loading="lazy"></button>
+          </li>
+
+          <li class="row">
+            <span class="when">27 Nov 2025</span>
+            <div>
+              <h3>Portfolio-I</h3>
+              <p>A workshop on building academic and technical portfolios for internships and career opportunities.</p>
+              <span class="where">School of Engineering &amp; Technology</span>
+            </div>
+            <button class="thumb" type="button" data-full="profolio.jpg" data-caption="Portfolio-I workshop"><img src="profolio.jpg" alt="Certificate handover at the Portfolio Building workshop" loading="lazy"></button>
+          </li>
+
+          <li class="row">
+            <span class="when">9 Oct 2025</span>
+            <div>
+              <h3>GitHub and version control workshop</h3>
+              <p>A hands-on session on Git, GitHub repositories, branching, collaboration workflows and open-source contributions.</p>
+              <span class="where">SGRRU computer lab</span>
+            </div>
+            <button class="thumb" type="button" data-full="github.jpg" data-caption="GitHub workshop"><img src="github.jpg" alt="Two organisers in front of the GitHub workshop slide" loading="lazy"></button>
+          </li>
+
+          <li class="row">
+            <span class="when">Interactive event</span>
+            <div>
+              <h3>QR Hunt</h3>
+              <p>A challenge-solving hunt run with the School of Engineering &amp; Technology for an engaging, hands-on learning experience.</p>
+              <span class="where">School of Engineering &amp; Technology</span>
+            </div>
+            <button class="thumb" type="button" data-full="QR.jpg" data-caption="QR Hunt"><img src="QR.jpg" alt="Students solving QR Hunt clues on their phones" loading="lazy"></button>
+          </li>
+
+          <li class="row">
+            <span class="when">Campus contest</span>
+            <div>
+              <h3>Photography and visual storytelling contest</h3>
+              <p>A creative contest inviting students to show their perspective on campus life through photography.</p>
+              <span class="where">SGRRU campus</span>
+            </div>
+            <button class="thumb" type="button" data-full="photography.jpg" data-caption="Photography contest"><img src="photography.jpg" alt="Photography contest award presentation" loading="lazy"></button>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Follow -->
+    <section class="block" id="follow">
+      <div class="wrap">
+        <div class="follow">
+          <div>
+            <h2>See what we're up to.</h2>
+            <p>Event photos, results and announcements go up on our Instagram first.</p>
+          </div>
+          <a class="btn btn-solid" href="https://www.instagram.com/coding_and_digital_innovation/" target="_blank" rel="noopener noreferrer"><svg class="ig" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@coding_and_digital_innovation</a>
         </div>
       </div>
+    </section>
 
-      <!-- SECTION 2: CORE TECHNICAL EVENTS & WORKSHOPS (REMAINING 5 EVENTS) -->
-      <div>
-        <div class="events-category-divider">
-          <span class="core-badge-tag"><i class="fa-solid fa-layer-group"></i> CORE EVENTS</span>
-          <h3>Workshops & <span class="gradient-text">Competitions</span></h3>
-        </div>
-
-        <div class="events-single-column-feed">
-          
-          <!-- Event 1: GitHub & Version Control Workshop -->
-          <div class="tilt-card-wrapper">
-            <div class="event-fullwidth-card tilt-card">
-              <div class="event-media-stage">
-                <img src="github.jpg" alt="GitHub Workshop" class="clickable-img">
-                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
-              </div>
-              <div class="event-details-stage">
-                <div class="event-badge-row">
-                  <span class="event-category-pill cat-workshop"><i class="fa-brands fa-github"></i> WORKSHOP</span>
-                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> SGRRU Computer Lab</span>
-                </div>
-                <h4>GitHub & Version Control Workshop</h4>
-                <p>
-                  Hands-on interactive technical session hosted by TechMantra at SET SGRRU covering Git version control, GitHub repository management, collaboration workflows, branching strategies, and open-source contributions.
-                </p>
-                <div class="event-venue-pill">
-                  <i class="fa-solid fa-laptop-code"></i> Hosted by TechMantra • SGRRU Computer Lab
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Event 2: QR Hunt -->
-          <div class="tilt-card-wrapper">
-            <div class="event-fullwidth-card tilt-card">
-              <div class="event-media-stage fit-contain">
-                <img src="QR.jpg" alt="QR Event" class="clickable-img" onerror="this.onerror=null; this.src='OR.jpg';">
-                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
-              </div>
-              <div class="event-details-stage">
-                <div class="event-badge-row">
-                  <span class="event-category-pill cat-workshop"><i class="fa-solid fa-qrcode"></i> INTERACTIVE EVENT</span>
-                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> SET SGRRU</span>
-                </div>
-                <h4>QR Hunt</h4>
-                <p>
-                  The QR Hunt was conducted under the School of Engineering and Technology in collaboration with the TechMantra Club to provide students with an engaging and interactive learning experience solving challenges.
-                </p>
-                <div class="event-venue-pill">
-                  <i class="fa-solid fa-building-columns"></i> School of Engineering & Technology • TechMantra Club
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Event 3: Portfolio-I -->
-          <div class="tilt-card-wrapper">
-            <div class="event-fullwidth-card tilt-card">
-              <div class="event-media-stage fit-contain">
-                <img src="profolio.jpg" alt="Portfolio-I Session" class="clickable-img">
-                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
-              </div>
-              <div class="event-details-stage">
-                <div class="event-badge-row">
-                  <span class="event-category-pill cat-portfolio"><i class="fa-solid fa-id-card"></i> PORTFOLIO BUILDING</span>
-                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> SET SGRRU</span>
-                </div>
-                <h4>Portfolio-I</h4>
-                <p>
-                  Portfolio-I was organized by the School of Engineering and Technology and the TechMantra Club to help students build and present their academic and technical portfolios for internships and career opportunities.
-                </p>
-                <div class="event-venue-pill">
-                  <i class="fa-solid fa-graduation-cap"></i> School of Engineering & Technology • TechMantra Club
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Event 4: Portfolio-II -->
-          <div class="tilt-card-wrapper">
-            <div class="event-fullwidth-card tilt-card">
-              <div class="event-media-stage fit-contain">
-                <img src="Portfolio-II.jpg" alt="Portfolio-II Session" class="clickable-img">
-                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
-              </div>
-              <div class="event-details-stage">
-                <div class="event-badge-row">
-                  <span class="event-category-pill cat-portfolio"><i class="fa-solid fa-diagram-project"></i> REFINEMENT SESSION</span>
-                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> Follow-up Session</span>
-                </div>
-                <h4>Portfolio-II</h4>
-                <p>
-                  Portfolio-II served as a follow-up to the initial portfolio session, conducted under the School of Engineering and Technology in association with the TechMantra Club to refine student portfolios through feedback and guidance.
-                </p>
-                <div class="event-venue-pill">
-                  <i class="fa-solid fa-briefcase"></i> School of Engineering & Technology • TechMantra Club
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Event 5: Photography Competition -->
-          <div class="tilt-card-wrapper">
-            <div class="event-fullwidth-card tilt-card">
-              <div class="event-media-stage">
-                <img src="photography.jpg" alt="Photography Competition" class="clickable-img">
-                <div class="image-zoom-overlay-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> View Photo</div>
-              </div>
-              <div class="event-details-stage">
-                <div class="event-badge-row">
-                  <span class="event-category-pill cat-special" style="background: rgba(236, 72, 153, 0.2); color: #f472b6; border-color: rgba(236, 72, 153, 0.4);"><i class="fa-solid fa-camera"></i> COMPETITION</span>
-                  <span class="event-date-pill"><i class="fa-regular fa-calendar-check"></i> SGRRU Campus</span>
-                </div>
-                <h4>Photography & Visual Storytelling Contest</h4>
-                <p>
-                  Creative visual competition hosted by TechMantra at Shri Guru Ram Rai University, encouraging students to showcase creative perspective, campus aesthetics, and visual storytelling.
-                </p>
-                <div class="event-venue-pill">
-                  <i class="fa-solid fa-award"></i> Hosted by TechMantra • SGRRU Campus Contest
-                </div>
-              </div>
-            </div>
-          </div>
-
+    <!-- FAQ -->
+    <section class="block" id="faq">
+      <div class="wrap">
+        <div class="head"><h2>Questions about joining.</h2></div>
+        <div class="faq">
+          <details open>
+            <summary>Who can apply?</summary>
+            <p>Any student at SGRRU, from any course. You can join for tech, design, gaming or ideas.</p>
+          </details>
+          <details>
+            <summary>How does selection work?</summary>
+            <p>Submit the online form. The executive team reviews it and contacts you by phone or WhatsApp to schedule a short technical chat.</p>
+          </details>
+          <details>
+            <summary>Do I need coding experience?</summary>
+            <p>No. Beginners and non-tech students are welcome. Members get peer mentorship, learning roadmaps and hands-on guidance at every level.</p>
+          </details>
+          <details>
+            <summary>What does the club do?</summary>
+            <p>Hackathons, web development, AI and machine learning, Git and GitHub, esports, and career skills like portfolios and pitching.</p>
+          </details>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- FAQs Accordion -->
-  <section id="faq" style="background: rgba(4, 7, 16, 0.65);">
-    <div class="container" style="max-width: 840px;">
-      <div class="section-title-wrap">
-        <span class="section-badge"><i class="fa-solid fa-circle-question"></i> FAQs</span>
-        <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+    <!-- Join -->
+    <section class="block join" id="join">
+      <div class="wrap">
+        <div class="head">
+          <h2>Join Coding &amp; Digital Innovation.</h2>
+          <p>Open to every student at SGRRU, whatever your course.</p>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="https://forms.gle/WoXGHb1AdW6pxn796" target="_blank" rel="noopener noreferrer">Apply for membership</a>
+          <a class="btn" href="https://www.instagram.com/coding_and_digital_innovation/" target="_blank" rel="noopener noreferrer"><svg class="ig" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        </div>
+        <ul class="courses">
+          <li>Every course</li><li>Tech</li><li>Design</li><li>Gaming</li><li>Ideas</li>
+        </ul>
       </div>
+    </section>
+  </main>
 
-      <div class="glass-card-3d" style="display: flex; flex-direction: column; gap: 1.25rem;">
-        <details style="cursor: pointer; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass);" open>
-          <summary style="font-weight: 800; color: #fff; font-size: 1.1rem; font-family: var(--font-heading);">Who can apply for TechMantra membership?</summary>
-          <p style="color: var(--text-muted); margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.65;">
-            Students enrolled in B.Tech CSE, BCA, MCA, B.Sc IT, or B.Sc CS at the School of Engineering & Technology (SET), Shri Guru Ram Rai University can submit their application!
-          </p>
-        </details>
-
-        <details style="cursor: pointer; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass);">
-          <summary style="font-weight: 800; color: #fff; font-size: 1.1rem; font-family: var(--font-heading);">What is the selection and interview process?</summary>
-          <p style="color: var(--text-muted); margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.65;">
-            After submitting your online request, our executive team reviews your application details and contacts you via phone or WhatsApp to schedule a short technical interaction call.
-          </p>
-        </details>
-
-        <details style="cursor: pointer; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass);">
-          <summary style="font-weight: 800; color: #fff; font-size: 1.1rem; font-family: var(--font-heading);">Do I need prior coding experience to join TechMantra?</summary>
-          <p style="color: var(--text-muted); margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.65;">
-            Not at all! Beginners as well as experienced developers are welcome. We provide peer mentorship, learning roadmaps, and hands-on guidance for all skill levels.
-          </p>
-        </details>
-
-        <details style="cursor: pointer; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass);">
-          <summary style="font-weight: 800; color: #fff; font-size: 1.1rem; font-family: var(--font-heading);">What technical domains and skills does the club focus on?</summary>
-          <p style="color: var(--text-muted); margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.65;">
-            We focus on Full-Stack Web Development, Artificial Intelligence & Machine Learning, Git/GitHub version control, and Data Structures & Algorithms.
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="logo-brand">
-            <img src="logo.jpg" alt="Logo" class="logo-img">
-            <div class="logo-text-box">
-              <span class="logo-title">TECHMANTRA</span>
-              <span class="logo-subtitle">SET • SGRRU DEHRADUN</span>
-            </div>
-          </div>
-          <p>The premier student technology club under the School of Engineering and Technology (SET), Shri Guru Ram Rai University, Dehradun.</p>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a class="brand" href="#top"><img src="logo.jpg" alt="">Coding &amp; Digital Innovation</a>
+          <p>A student club at Shri Guru Ram Rai University, Dehradun, for hackathons, workshops, esports and careers.</p>
         </div>
-
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul class="footer-links">
-            <li><a href="#about"><i class="fa-solid fa-angle-right" style="color:var(--neon-cyan); font-size:0.8rem;"></i> About Club</a></li>
-            <li><a href="#events"><i class="fa-solid fa-angle-right" style="color:var(--neon-cyan); font-size:0.8rem;"></i> Club Events</a></li>
-            <li><a href="https://forms.gle/WoXGHb1AdW6pxn796" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-angle-right" style="color:var(--neon-cyan); font-size:0.8rem;"></i> Membership Form</a></li>
-            <li><a href="#faq"><i class="fa-solid fa-angle-right" style="color:var(--neon-cyan); font-size:0.8rem;"></i> FAQs</a></li>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#latest">Latest event</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="https://www.instagram.com/coding_and_digital_innovation/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           </ul>
         </div>
-
-        <div class="footer-col">
-          <h4>Location</h4>
-          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
-            <i class="fa-solid fa-location-dot" style="color:var(--neon-cyan);"></i> School of Engineering & Technology, SGRRU Patel Nagar Campus, Dehradun, Uttarakhand.
-          </p>
+        <div>
+          <h4>Visit and join</h4>
+          <ul>
+            <li>SGRRU Patel Nagar campus, Dehradun, Uttarakhand 248001</li>
+            <li><a href="https://forms.gle/WoXGHb1AdW6pxn796" target="_blank" rel="noopener noreferrer">Membership form</a></li>
+          </ul>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 TechMantra - SET, Shri Guru Ram Rai University. All rights reserved.</span>
-        <span>Crafted for SGRRU Engineers & Innovators.</span>
-      </div>
+      <p class="legal">© 2026 Coding &amp; Digital Innovation Club, Shri Guru Ram Rai University, Dehradun, India.</p>
     </div>
   </footer>
 
-  <!-- Lightbox Fullscreen Photo Viewer Modal -->
-  <div class="lightbox-modal" id="lightboxModal">
-    <button class="lightbox-close-btn" id="btnCloseLightbox">&times;</button>
-    <div class="lightbox-content-box">
-      <img src="" alt="Enlarged View" class="lightbox-img" id="lightboxImg">
-      <div class="lightbox-caption" id="lightboxCaption">TechMantra Event Photo</div>
-    </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" id="lbClose">Close</button>
+    <figure>
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
   </div>
 
-  <!-- Toast Container -->
-  <div class="toast-container" id="toastContainer"></div>
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menuBtn');
+      var nav = document.getElementById('siteNav');
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+      menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
 
-  <!-- Canvas Confetti Container -->
-  <canvas id="confetti-canvas"></canvas>
+      var box = document.getElementById('lightbox');
+      var img = document.getElementById('lbImg');
+      var cap = document.getElementById('lbCap');
+      var closeBtn = document.getElementById('lbClose');
+      var opener = null;
 
-  <!-- Main JavaScript File -->
-  <script src="app.js"></script>
+      function openBox(btn) {
+        opener = btn;
+        img.src = btn.dataset.full;
+        img.alt = btn.dataset.caption || '';
+        cap.textContent = btn.dataset.caption || '';
+        box.classList.add('open');
+        closeBtn.focus();
+      }
+      function closeBox() {
+        box.classList.remove('open');
+        img.src = '';
+        if (opener) opener.focus();
+      }
+      document.querySelectorAll('[data-full]').forEach(function (b) {
+        b.addEventListener('click', function () { openBox(b); });
+      });
+      closeBtn.addEventListener('click', closeBox);
+      box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (box.classList.contains('open')) closeBox();
+        else setMenu(false);
+      });
+    })();
+  </script>
 </body>
 </html>
